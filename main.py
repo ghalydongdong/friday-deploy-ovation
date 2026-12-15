@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Deploying on a Friday — original make.fun entry (86 chars, gate <= 140)."""
-import os
+"""Friday deploy one-liner."""
+from pathlib import Path
 
-ENTRY = "Friday deploys are fine; it's Monday's incident report that gets the standing ovation."
+JOKE = "Friday deploys are fine; it's Monday's incident report that gets the standing ovation."
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(ENTRY)
+# Punch lands on Monday, not on the deploy itself.
+def emit() -> None:
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(JOKE, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    emit()
